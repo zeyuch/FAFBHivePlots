@@ -1,0 +1,24 @@
+{
+    "id": "C1CB5CFB",
+    "path": "~/R Projects/connectome-hive-plot/01_setup.R",
+    "project_path": "01_setup.R",
+    "type": "r_source",
+    "hash": "3904418858",
+    "contents": "",
+    "dirty": false,
+    "created": 1734827122787.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1734412778,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1734412778,
+    "read_only": false,
+    "read_only_alternatives": []
+}
