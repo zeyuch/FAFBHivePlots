@@ -1,5 +1,5 @@
 # FAFB-Hive-Plots
-Generates disynaptic hive plot networks given FAFB IDs, using v783 annotations and v783 and Princeton synapse predictions files. Run files 01-05 sequentially, and 06-08 as needed.
+Generates disynaptic hive plot networks given FAFB IDs, using v783 annotations and v783 and Princeton synapse predictions files. Run files 01-05 sequentially, and 06-08 as needed. Change neuron_filename and neuron_list in 01_setup.R to begin.
 
 ### 01_setup.R
 Currently set for SELKs.
