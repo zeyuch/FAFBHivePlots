@@ -25,7 +25,17 @@ nt_types <- read_csv(paste0(dataset_path,"neurons.csv"),
 classification <- left_join(classification, nt_types %>% select(root_id, group, nt_type, nt_type_score), by = "root_id")
 rm(nt_types)
 
-# Append super class to NA Cell types to help prevent duplicates
+# Use consolidated cell types---------------------------------------------------
+
+consolidated_cell_types <- read_csv(paste0(dataset_path, "consolidated_cell_types.csv"),
+                                    col_types= cols(root_id = col_character())) %>%
+  rename(cell_type = primary_type) %>%
+  select(-`additional_type(s)`)
+
+classification <- classification %>%
+  rows_update(consolidated_cell_types, by = "root_id")
+
+# Append super class to NA Cell types to help prevent duplicates----------------
 classification$cell_type[is.na(classification$cell_type)] <- paste("NA", classification$super_class[is.na(classification$cell_type)],sep = "_")
 
 #Changes NT NA's to Unknown and appends "Uncertain" to thresholds below variable.
@@ -54,16 +64,16 @@ classification <- classification %>%
   mutate(super_class = ifelse(cell_type == "R7", "sensory", super_class))
 
 
-# Known but not-yet-updated classifications-------------------------------------
 
-classification <- classification %>%
-  mutate(cell_type = ifelse(cell_type == "CB0626", "Amulet", cell_type))
+# Personal classifications------------------------------------------------------
 
-classification <- classification %>%
-  mutate(cell_type = ifelse(root_id %in% c("720575940630808827","720575940629543409"), "SELK", cell_type))
-
-classification <- classification %>%
-  mutate(cell_type = ifelse(root_id %in% c("720575940629413962", "720575940628731140"), "DNp27", cell_type))
+if(file.exists(paste0(dataset_path, "fafb_update.csv"))){
+  classification_update <- read_csv(paste0(dataset_path, "fafb_update.csv"),
+                                      col_types= cols(root_id = col_character()))
+  
+  classification <- classification %>%
+    rows_update(classification_update, by = "root_id")
+}
 
 #-------------------------------------------------------------------------------
 # Create edges/connections datasets

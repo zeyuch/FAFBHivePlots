@@ -26,7 +26,7 @@ nt_colors <- c("ACH" = "#cc5142",
                "Multiple" = "#c98542")
 
 write_plots <- TRUE #Save new files or not
-read_RDS <- TRUE
+read_RDS <- FALSE
 #-------------------------------------------------------------------------------
 
 if(read_RDS){
