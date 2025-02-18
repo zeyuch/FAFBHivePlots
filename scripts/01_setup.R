@@ -8,7 +8,7 @@
 # Datasets were downloaded from Codex for v783 (https://codex.flywire.ai/api/download).
 # classification last updated Tue, 03 Sep 2024 18:09:36 GMT.
 # consolidated_cell_types.csv last updated Thu, 05 Dec 2024 19:53:51 GMT
-# classification.csv, connections.csv, neurons.csv, consolidated_cell_types.csv,
+# classification.csv, connections_no_threshold.csv, neurons.csv, consolidated_cell_types.csv,
 # and connections_princeton_no_threshold.csv are required.
 # 
 # To run the analyses, execute the scripts in order of number. 

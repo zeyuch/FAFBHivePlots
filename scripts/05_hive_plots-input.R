@@ -143,7 +143,7 @@ synapse_scale <- input_edges %>% map(~ c(min(.x$n_synapses),
 
 input_hive <- ggraph(input_graph$v783_s5, "hive", axis = position, divide.by = super_class, sort.by = n_synapses) +
   geom_edge_hive(aes(color = n_synapses), linewidth = 1, alpha = 0.6, arrow = arrow()) +
-  geom_axis_hive(size = 2, label = FALSE) +
+  geom_axis_hive(linewidth = 2, label = FALSE) +
   geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
   
   scale_fill_manual(values = sc_colors) +
@@ -190,7 +190,7 @@ if(write_plots){
 
 input_hive <- ggraph(input_graph$prince_s5, "hive", axis = position, divide.by = super_class, sort.by = n_synapses) +
   geom_edge_hive(aes(color = n_synapses), linewidth = 1, alpha = 0.6, arrow = arrow()) +
-  geom_axis_hive(size = 2, label = FALSE) +
+  geom_axis_hive(linewidth = 2, label = FALSE) +
   geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
   
   scale_fill_manual(values = sc_colors) +
@@ -236,7 +236,7 @@ if(write_plots){
 
 input_hive <- ggraph(input_graph$v783_s5, "hive", axis = position, divide.by = super_class, sort.by = n_synapses) +
   geom_edge_hive(aes(color = pre_nt_type), linewidth = 1, alpha = 0.6, arrow = arrow()) +
-  geom_axis_hive(size = 2, label = FALSE) +
+  geom_axis_hive(linewidth = 2, label = FALSE) +
   geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
   
   scale_fill_manual(values = sc_colors) +
@@ -281,7 +281,7 @@ if(write_plots){
 
 input_hive <- ggraph(input_graph$prince_s5, "hive", axis = position, divide.by = super_class, sort.by = n_synapses) +
   geom_edge_hive(aes(color = pre_nt_type), linewidth = 1, alpha = 0.6, arrow = arrow()) +
-  geom_axis_hive(size = 2, label = FALSE) +
+  geom_axis_hive(linewidth = 2, label = FALSE) +
   geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
   
   scale_fill_manual(values = sc_colors) +

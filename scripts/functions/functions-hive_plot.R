@@ -62,7 +62,7 @@ hive_plot_2HD_subset <- function(edges, nodes, super_class, edge_color){
     warning("Please choose \"synapse\" or \"nt\" for edge_color.")
   }
   
-  hive <- hive + geom_axis_hive(size = 2, label = FALSE) +
+  hive <- hive + geom_axis_hive(linewidth = 2, label = FALSE) +
     geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
     
     scale_edge_linetype_manual(values = c("blank", "solid")) +
@@ -121,7 +121,7 @@ hive_plot_2HU_subset <- function(edges, nodes, super_class, edge_color){
     warning("Please choose \"synapse\" or \"nt\" for edge_color.")
   }
   
-  hive <- hive + geom_axis_hive(size = 2, label = FALSE) +
+  hive <- hive + geom_axis_hive(linewidth = 2, label = FALSE) +
     geom_node_point(color = "black", shape = 21, aes(fill = super_class), size = 4) +
     
     scale_edge_linetype_manual(values = c("blank", "solid")) +
