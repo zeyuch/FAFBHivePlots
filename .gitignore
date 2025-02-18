@@ -1,3 +1,7 @@
+# Input and Output folders
+input/
+output/
+
 # History files
 .Rhistory
 .Rapp.history

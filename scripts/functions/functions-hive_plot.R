@@ -11,6 +11,17 @@
 # edge_color: "nt" or "synapse"
 #
 #-------------------------------------------------------------------------------
+
+remove_bright <- function(x, from) { # Use with rescaler = remove_bright in colorbrewer
+  scales::rescale(x, to = c(0.2, 1))  # Excludes extreme brights that don't show up on white
+}
+log2_breaks <- function(min_val, max_val) {
+  # Powers of 2 for log2 scaled synapse edges
+  power_breaks <- 2^(floor(log2(min_val)):ceiling(log2(max_val)))
+  # Include min and max explicitly if they aren't powers of 2
+  unique(c(min_val, power_breaks[power_breaks > min_val & power_breaks < max_val], max_val))
+}
+
 hive_plot_2HD_subset <- function(edges, nodes, super_class, edge_color){
   
   # Get list of nodes for disynaptic [super_class] and their inputs (1HD)

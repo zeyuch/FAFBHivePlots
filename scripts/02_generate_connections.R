@@ -7,7 +7,7 @@
 nt_threshold <- 0.62 #Greater than or equal to
 write_RDS <- TRUE #Save new files or not
 #-------------------------------------------------------------------------------
-source("functions-FAFB.R")
+source("scripts/functions/functions-FAFB.R")
 #-------------------------------------------------------------------------------
 # Create full classifications dataframe
 #-------------------------------------------------------------------------------

@@ -8,7 +8,7 @@ write_RDS <- TRUE #Save new files or not
 read_RDS <- FALSE
 #-------------------------------------------------------------------------------
 
-source("functions-FAFB.R")
+source("scripts/functions/functions-FAFB.R")
 
 if(read_RDS){
   NOI_data <- readRDS(file = paste0(input_path, "tmp/NOI_data", ".rds"))
