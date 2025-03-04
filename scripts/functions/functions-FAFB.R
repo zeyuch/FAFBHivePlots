@@ -118,6 +118,7 @@ generate_connectivity <- function (query_list, connections, node_data, IO, syn =
 # Cell Type - Neuropil
 # Cell Type - Side
 # Cell Type
+# Class
 #
 # Connection: 
 # Feed it the return from generate_output() or generate_input().
@@ -129,6 +130,7 @@ generate_connectivity <- function (query_list, connections, node_data, IO, syn =
 # CtN (Cell_type-Neuropil)
 # CtS (Cell_type-Side)
 # Ct (Cell_type)
+# Class
 #
 # CTna.rm:
 # Post - removes all rows with NA post cell type
@@ -211,8 +213,22 @@ broaden_grouping <- function(connections, resolution, CTna.rm = "Allow"){
       select(from, to, n_synapses, everything()) %>% # Arranging columns
       ungroup()
     
+  }  
+  #-----Class-level Resolution----------------------------------------------
+  else if (resolution == "Class"){
+    df <- connections %>% group_by(pre_class, post_class) %>% # Actual Grouping
+      summarise(n_synapses = sum(n_synapses),
+                across(-c(n_synapses), # Grouping columns are ignored. Drop n_synapses and any other desired columns.
+                       ~ ifelse(n() > 1, paste(sort(unique(.x)), collapse = ", "), .x) # Saves all remaining columns by concatenating.
+                )
+      ) %>%
+      mutate(from = paste0(pre_class),
+             to = paste0(post_class)) %>% # Keep "from" "to" for sake of consistency
+      select(from, to, n_synapses, everything()) %>% # Arranging columns
+      ungroup()
+    
   } else {
-    warning("Please select from resolutions: Neuron, CtSN, CtN, CtS, Ct. (Cell type - Side - Neuropil, Cell type - Neuropil, Cell type - Side, Cell type)")
+    warning("Please select from resolutions: Neuron, CtSN, CtN, CtS, Ct, Class. (Cell type - Side - Neuropil, Cell type - Neuropil, Cell type - Side, Cell type, Class)")
   }
   
   # Remove rows with NA post or pre cell types
