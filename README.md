@@ -29,4 +29,4 @@ NOTE: Removes unassigned Cell Types. Only for v783 synapses.
 
 ### 08_hive_plots-input-all.R
 Creates disynaptic input hive plots of Neurons_of_Interest <- All <- Top10, including variants with subsetting or faceting.
-NOTE: Removes unassigned Cell Types. Only for v783 synapses.
+NOTE: Removes unassigned Cell Types. Only for 783 synapses.
